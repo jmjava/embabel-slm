@@ -4,7 +4,7 @@ Registered-report style protocol for one combined holdout on **two domains**: Em
 
 **Publication gate (operator checklist):** No Zenodo upload until the operator's internal publication-review checklist is complete.
 
-**Protocol status:** This text is normative in-repo as of `frozen_on` below. Holdout size (742 combined, 371 Embabel + 371 Drivine), domain and area allocation rules, training-pool exhaustion, primary/replication training-seed inference, MinHash parameters, formatter id, and Drivine pilot-vs-confirmatory harness flags are **resolved** in this text. It is **not** sealed for confirmatory scoring while preregistration blockers in the JSON remain open (oracle admission, clean-unit feasibility, exact area/source holdout counts, 742 sealed tasks, shortlist tags/digests, hyperparameter values, Drivine confirmatory oracles/pilots, manifest hash, scored runs, Zenodo DOI). The public registered freeze takes effect at **Zenodo upload**; record the Zenodo DOI in a later `amend(prereg):` entry (not before upload).
+**Protocol status:** This text is normative in-repo as of `frozen_on` below. Holdout size (742 combined, 371 Embabel + 371 Drivine), domain and area allocation rules, training-pool exhaustion, primary/replication training-seed inference, MinHash parameters, formatter id, and Drivine pilot-vs-confirmatory harness flags are **resolved** in this text. It is **not** sealed for confirmatory scoring while preregistration blockers in the JSON remain open (oracle admission, clean-unit feasibility, exact area/source holdout counts, 742 sealed tasks, shortlist tags/digests, Drivine confirmatory oracles/pilots, manifest hash, scored runs, Zenodo DOI). The public registered freeze takes effect at **Zenodo upload**; record the Zenodo DOI in a later `amend(prereg):` entry (not before upload).
 
 ---
 
@@ -45,7 +45,7 @@ Each admitted example carries exactly one pre-registered area label. The order i
 
 **Confirmatory claim wording:** Confirmatory inference is **conditional** on the frozen primary training seed, model, recipe, and explicitly weighted benchmark. Consistent replication seeds support robustness but not a universal causal scaling law.
 
-**Compute budget (isolation of unique-example diversity):** At every prefix, training uses the **same** non-padding target-token budget, effective batch-token budget, and optimizer-update count. Smaller prefixes therefore **repeat** admitted examples more often within that fixed budget; the contrast isolates how many distinct admitted examples enter the adapter, not longer training on fewer items. Sequence length is the registered context of 8192 target tokens. Truncation keeps the leading target tokens and drops the tail. Packing splits those capped tokens into updates of exactly 8192 non-padding target tokens and adds no target padding. The optimizer-update count is however many of those updates cover one capped pass of the 14,000-example prefix; every smaller prefix repeats inside that same count. Those totals are counted with the selected tokenizer. A lexical token count is not that tokenizer. Freeze the selected tokenizer and the remaining numeric training values before training. Freeze before training: base model tag/hash, tokenizer, sequence length and truncation, batch and gradient accumulation, optimizer, learning rate and schedule, warmup, LoRA target modules/rank/alpha/dropout, precision, non-padding target and batch-token budgets, optimizer-update count, dataset shuffle/sampler algorithm and seed **per training seed**, packing policy, padding and loss masking, deterministic-kernel settings or documented nondeterminism, framework/library/driver versions, checkpoint selection, and primary/replication seed roles (values remain a blocker until populated).
+**Compute budget (isolation of unique-example diversity):** At every prefix, training uses the **same** non-padding target-token budget, effective batch-token budget, and optimizer-update count. Smaller prefixes therefore **repeat** admitted examples more often within that fixed budget; the contrast isolates how many distinct admitted examples enter the adapter, not longer training on fewer items. Sequence length is the registered context of 8192 target tokens. Truncation keeps the leading target tokens and drops the tail. Packing splits those capped tokens into updates of exactly 8192 non-padding target tokens and adds no target padding. The optimizer-update count is however many of those updates cover one capped pass of the 14,000-example prefix; every smaller prefix repeats inside that same count. Those totals are counted with the selected tokenizer. A lexical token count is not that tokenizer. The selected tokenizer and the numeric training values are recorded in the JSON. Freeze before training: base model tag/hash, tokenizer, sequence length and truncation, batch and gradient accumulation, optimizer, learning rate and schedule, warmup, LoRA target modules/rank/alpha/dropout, precision, non-padding target and batch-token budgets, optimizer-update count, dataset shuffle/sampler algorithm and seed **per training seed**, packing policy, padding and loss masking, deterministic-kernel settings or documented nondeterminism, framework/library/driver versions, checkpoint selection, and primary/replication seed roles (values remain a blocker until populated).
 
 The 5-point difference in `docs/m0-bars.md` remains the release floor. It is not a second gate on the confirmatory contrast. **742** tasks on the combined holdout size the one-sided test for a true 5-point step (\(p_d=0.30\), \(\alpha=0.05\)). Under those planning assumptions, **exact unconditional power is 0.783839** at \(n=742\); **776** tasks would reach 0.80 (the normal approximation ~0.80 is noted but not headline power). The confidence interval is reported. It is not required to lie entirely above 5 points.
 
@@ -71,7 +71,7 @@ Exploratory (other): retrieval; size curve across S/M/L; ceiling contrasts; \(G\
 - **742 authored/sealed holdout tasks** and manifest hash before first score.
 - **Drivine confirmatory package/JVM oracles**, ~20 pilot executable task set, Ollama batch wiring for confirmatory rows (pilot runner exists in `jmjava/drivine-slm`; confirmatory harness incomplete).
 - **Scored confirmatory runs** (live paper-scored rows **0**).
-- **Training hyperparameter values.** The base tag is `phi4:14b`. LoRA adapts the query and value slices of Phi-4's fused `qkv_proj`. The numeric row is Hu et al. 2022 Appendix D Table 11, the E2E column: rank 4, alpha 32, dropout 0.1, weight decay 0.01, AdamW, linear schedule, learning rate 0.0002. That column's batch size of 8 and 5 epochs are not used; this study keeps the frozen batch of 8192 tokens and 353 updates. That column's 500 warmup steps are longer than 353 updates, so warmup is **35** updates, the closest integer to one tenth of 353. One tenth is the warmup ratio printed in the same appendix. Training precision is **bfloat16**, the dtype Phi-4 was released with. Each prefix is shuffled once with that run's training seed, then that same order is repeated out to 353 updates. The scored adapter is the one at update 353. Padding and loss masking, kernel determinism, and framework versions stay unset. `training_hyperparameter_values_populated` stays false.
+- **Training hyperparameter values.** The base tag is `phi4:14b`. LoRA adapts the query and value slices of Phi-4's fused `qkv_proj`. The numeric row is Hu et al. 2022 Appendix D Table 11, the E2E column: rank 4, alpha 32, dropout 0.1, weight decay 0.01, AdamW, linear schedule, learning rate 0.0002. That column's batch size of 8 and 5 epochs are not used; this study keeps the frozen batch of 8192 tokens and 353 updates. That column's 500 warmup steps are longer than 353 updates, so warmup is **35** updates, the closest integer to one tenth of 353. One tenth is the warmup ratio printed in the same appendix. Training precision is **bfloat16**, the dtype Phi-4 was released with. Each prefix is shuffled once with that run's training seed, then that same order is repeated out to 353 updates. The scored adapter is the one at update 353. Gradient accumulation is 1. No padding tokens are added, and the loss is on the packed response tokens. Prompt tokens are not part of that packed update. Python, NumPy, and PyTorch generators use the training seed. bfloat16 GPU kernels are not bitwise deterministic. The training libraries are PyTorch 2.15.0, Transformers 5.24.1, and PEFT 0.22.0. Those three are not installed yet. The token count used tokenizers 0.23.3. Inference uses Ollama 0.40.17. `training_hyperparameter_values_populated` is true.
 - **Zenodo DOI** after upload (public protocol freeze).
 
 **Provenance groups:** Split related units by **file, fixture, or class** (not whole repository); semantic families must be authored when applicable so **no provenance group may span training and holdout**.
@@ -425,7 +425,28 @@ Confirmatory design choices below are grounded in cited prior work. Scope limits
     "precision": "bfloat16",
     "shuffle": "fisher_yates_of_each_prefix_then_repeat_that_order",
     "shuffle_seed": "training_seed",
-    "checkpoint_selection": "adapter_at_update_353"
+    "checkpoint_selection": "adapter_at_update_353",
+    "adamw_betas": [0.9, 0.999],
+    "adamw_eps": 1e-8,
+    "lora_matrix_a_init": "gaussian",
+    "lora_matrix_b_init": "zeros",
+    "gradient_accumulation_steps": 1,
+    "padding": "none",
+    "loss_mask": "packed_response_tokens_only",
+    "kernel_determinism": "training_seed_sets_python_numpy_and_torch_generators_bfloat16_gpu_kernels_are_not_bitwise_deterministic",
+    "framework_versions": {
+      "python": "3.14.4",
+      "tokenizers": "0.23.3",
+      "torch": "2.15.0",
+      "transformers": "5.24.1",
+      "peft": "0.22.0",
+      "ollama": "0.40.17",
+      "kernel": "7.0.0-44-generic",
+      "gpu": "AMD Strix Halo",
+      "libdrm_amdgpu": "2.4.131-1",
+      "rocm": null,
+      "torch_transformers_peft_installed": false
+    }
   },
   "decoding": {
     "greedy_temperature": 0,
@@ -543,7 +564,7 @@ Confirmatory design choices below are grounded in cited prior work. Scope limits
       "checkpoint_selection",
       "primary_and_replication_seed_roles"
     ],
-    "training_hyperparameter_values_populated": false,
+    "training_hyperparameter_values_populated": true,
     "training_estimand_note": "smaller_prefixes_repeat_admitted_examples_more_often_within_fixed_token_and_update_budgets",
     "sequence_length_tokens": 8192,
     "target_truncation": "keep_leading_target_tokens_drop_tail",
@@ -589,7 +610,6 @@ Confirmatory design choices below are grounded in cited prior work. Scope limits
       "exact_integer_area_holdout_counts_and_source_counts",
       "742_authored_sealed_holdout_tasks",
       "official_s_m_l_shortlist_tags_and_digests",
-      "training_hyperparameter_values",
       "drivine_confirmatory_package_oracles_and_pilot_task_set",
       "holdout_manifest_sha256",
       "scored_confirmatory_runs",
