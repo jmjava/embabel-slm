@@ -43,3 +43,28 @@ class StudyRunPlan:
     def train(self) -> None:
         self.plan()
         raise TrainingNotRun("the schedule is planned and no adapter was fit")
+
+    def fit(
+        self,
+        adapter: object,
+        batches: list[tuple[object, object]],
+        *,
+        learning_rate: float,
+        weight_decay: float,
+        betas: tuple[float, float],
+        eps: float,
+        warmup_updates: int,
+    ) -> list[float]:
+        """Plan the sealed schedule, then fit the supplied query-value adapter."""
+        self.plan()
+        from analysis.lora_fit import fit_query_value_adapter
+
+        return fit_query_value_adapter(
+            adapter,
+            batches,
+            learning_rate=learning_rate,
+            weight_decay=weight_decay,
+            betas=betas,
+            eps=eps,
+            warmup_updates=warmup_updates,
+        )
