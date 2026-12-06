@@ -4,7 +4,7 @@ Registered-report style protocol for one combined holdout on **two domains**: Em
 
 **Publication gate (operator checklist):** No Zenodo upload until the operator's internal publication-review checklist is complete.
 
-**Protocol status:** This text is normative in-repo as of `frozen_on` below. Holdout size (742 combined, 371 Embabel + 371 Drivine), domain and area allocation rules, training-pool exhaustion, primary/replication training-seed inference, MinHash parameters, formatter id, and Drivine pilot-vs-confirmatory harness flags are **resolved** in this text. It is **not** sealed for confirmatory scoring while preregistration blockers in the JSON remain open (oracle admission, clean-unit feasibility, exact area/source holdout counts, 742 sealed tasks, shortlist tags/digests, Drivine confirmatory oracles/pilots, manifest hash, scored runs, Zenodo DOI). The public registered freeze takes effect at **Zenodo upload**; record the Zenodo DOI in a later `amend(prereg):` entry (not before upload).
+**Protocol status:** This text is normative in-repo as of `frozen_on` below. Holdout size (742 combined, 371 Embabel + 371 Drivine), domain and area allocation rules, training-pool exhaustion, primary/replication training-seed inference, MinHash parameters, formatter id, and Drivine pilot-vs-confirmatory harness flags are **resolved** in this text. It is **not** sealed for confirmatory scoring while preregistration blockers in the JSON remain open (oracle admission, clean-unit feasibility, exact area/source holdout counts, 742 sealed tasks, shortlist tags/digests, Drivine confirmatory oracles/pilots, manifest hash, scored runs, Zenodo DOI). The public registered freeze took effect at Zenodo upload on 2026-12-06. The DOI is `10.5281/zenodo.24902281`.
 
 ---
 
@@ -72,7 +72,7 @@ Exploratory (other): retrieval; size curve across S/M/L; ceiling contrasts; \(G\
 - **Drivine confirmatory package/JVM oracles**, ~20 pilot executable task set, Ollama batch wiring for confirmatory rows (pilot runner exists in `jmjava/drivine-slm`; confirmatory harness incomplete).
 - **Scored confirmatory runs** (live paper-scored rows **0**).
 - **Training hyperparameter values.** The base tag is `phi4:14b`. LoRA adapts the query and value slices of Phi-4's fused `qkv_proj`. The numeric row is Hu et al. 2022 Appendix D Table 11, the E2E column: rank 4, alpha 32, dropout 0.1, weight decay 0.01, AdamW, linear schedule, learning rate 0.00002. Hu et al. Table 11 prints 0.0002. Two attempts at that rate on Phi-4 made the loss jump from about 1 to about 10 near update 45, so this study uses one tenth of that printed rate. That column's batch size of 8 and 5 epochs are not used; this study keeps the frozen batch of 8192 tokens and 353 updates. That column's 500 warmup steps are longer than 353 updates, so warmup is **35** updates, the closest integer to one tenth of 353. One tenth is the warmup ratio printed in the same appendix. Training precision is **bfloat16**, the dtype Phi-4 was released with. Each prefix is shuffled once with that run's training seed, then that same order is repeated out to 353 updates. The scored adapter is the one at update 353. Gradient accumulation is 1. No padding tokens are added, and the loss is on the packed response tokens. Prompt tokens are not part of that packed update. Python, NumPy, and PyTorch generators use the training seed. bfloat16 GPU kernels are not bitwise deterministic. The training libraries are PyTorch 2.15.0, Transformers 5.24.1, and PEFT 0.22.0. Those three are installed. The installed torch build is 2.15.0+rocm10.2.0. The token count used tokenizers 0.23.3. Inference uses Ollama 0.40.17. `training_hyperparameter_values_populated` is true.
-- **Zenodo DOI** after upload (public protocol freeze).
+- **Zenodo DOI** `10.5281/zenodo.24902281` (https://zenodo.org/records/24902281), published 2026-12-06. This item is closed.
 
 **Provenance groups:** Split related units by **file, fixture, or class** (not whole repository); semantic families must be authored when applicable so **no provenance group may span training and holdout**.
 
@@ -697,7 +697,7 @@ Confirmatory design choices below are grounded in cited prior work. Scope limits
   "publication_gate_internal_review_required": true,
   "protocol_freeze": {
     "effective_at": "zenodo_upload",
-    "zenodo_doi": null
+    "zenodo_doi": "10.5281/zenodo.24902281"
   },
   "analysis_production_path": {
     "mandatory_seal_command": "python3 -m analysis seal-study",

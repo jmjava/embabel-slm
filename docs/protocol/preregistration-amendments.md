@@ -36,3 +36,10 @@ This file records changes to `docs/protocol/preregistration.md`. Amendments are 
 - old_sha256: da6f9462bab94f97e0b328aef7dca733cec7bb55270f21c4d7f8129c3f88c632
 - new_sha256: 757d20ab9880a44f0925f8ec92403f380868da140936768699bf8cb6fef89a60
 - reason: PyTorch 2.15.0+rocm10.2.0, Transformers 5.24.1, and PEFT 0.22.0 imported in the local training environment, so the installed flag is true and the recorded ROCm build is 10.2.0. No training run was started.
+
+## Amendment
+
+- date: 2026-12-06
+- old_sha256: 757d20ab9880a44f0925f8ec92403f380868da140936768699bf8cb6fef89a60
+- new_sha256: e0b2866a7ec8c068f7ef7fbdd3164b26c7be46fe193629dec075d3b179d8f0a7
+- reason: The experimental protocol was published on Zenodo as 10.5281/zenodo.24902281. The DOI is recorded after that upload. No holdout row was scored.

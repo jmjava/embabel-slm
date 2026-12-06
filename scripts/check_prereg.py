@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGE_PATH = ROOT / "docs" / "protocol" / "preregistration.md"
 AMEND_PATH = ROOT / "docs" / "protocol" / "preregistration-amendments.md"
 
-EXPECTED_SHA256 = "757d20ab9880a44f0925f8ec92403f380868da140936768699bf8cb6fef89a60"
+EXPECTED_SHA256 = "e0b2866a7ec8c068f7ef7fbdd3164b26c7be46fe193629dec075d3b179d8f0a7"
 
 LOCK_PATHS = (
     "docs/protocol/preregistration.md",
@@ -409,7 +409,7 @@ EXPECTED_PREREG = {'frozen_on': '2026-11-25',
             'doi_target_date': '2027-03-31'},
  'hypotheses_confirmatory': ['prefix_14000_minus_500', 'H4'],
  'publication_gate_internal_review_required': True,
- 'protocol_freeze': {'effective_at': 'zenodo_upload', 'zenodo_doi': None},
+ 'protocol_freeze': {'effective_at': 'zenodo_upload', 'zenodo_doi': '10.5281/zenodo.24902281'},
  'analysis_production_path': {'mandatory_seal_command': 'python3 -m analysis '
                                                         'seal-study',
                               'build_prefixes_requires_admission_receipt': True,
