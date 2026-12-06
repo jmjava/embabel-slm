@@ -8,7 +8,7 @@ No Zenodo upload — pre-registration, preprint, or artifact — may include Kil
 
 ## Checklist before any paper-track Zenodo publish
 
-- [ ] Zenodo package file list scanned: no Kiln / slm-kiln in `docs/protocol/`, `docs/paper/`, or `experiments/paper-v1/`.
+- [x] Zenodo package file list scanned: no Kiln / slm-kiln in `docs/protocol/`, `docs/paper/`, or `experiments/paper-v1/`. Scan on 2026-12-06 found none.
 - [ ] PDF and supplement reviewed against the same rule.
 - [ ] If any Kiln / slm-kiln material must ship, Jasper's written approval is attached to the operator log (local only).
 

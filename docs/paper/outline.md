@@ -44,7 +44,7 @@ Target length: **6–10 pages** + references (MCP Part A + Embabel A-vs-B).
 ### Title + authors
 
 - Title: no subtitle fluff; no symbols
-- Authors + affiliation + ORCID
+- Authors + affiliation + ORCID. One human author. Cursor drafted protocol text, analysis code, and holdout drafts, and is named in the acknowledgments, not as an author.
 - Zenodo DOI footer (after W8 reserve)
 
 ### Abstract (write last, 150–200 words)
