@@ -1,0 +1,13 @@
+{
+  "prefix_size": 500,
+  "training_seed": 20260227,
+  "updates_completed": 353,
+  "updates_required": 353,
+  "final_loss": 0.4293197989463806,
+  "limit_updates": null,
+  "model_id": "microsoft/phi-4",
+  "learning_rate": 2e-05,
+  "lora_parameter_dtype": "float32",
+  "torch": "2.15.0+rocm10.2.0",
+  "sealed_run": true
+}

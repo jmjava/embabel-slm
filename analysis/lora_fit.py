@@ -84,6 +84,7 @@ def query_value_adapter(
     query_rows: tuple[int, int],
     value_rows: tuple[int, int],
     training_seed: int,
+    init_generator: object | None = None,
 ) -> object:
     """Wrap a frozen linear layer. Only the query and value output rows are adapted."""
     import torch
@@ -110,8 +111,11 @@ def query_value_adapter(
             self.value_rows = value_rows
             self.scale = alpha / rank
             self.dropout = dropout
-            generator = torch.Generator()
-            generator.manual_seed(training_seed)
+            if init_generator is None:
+                generator = torch.Generator()
+                generator.manual_seed(training_seed)
+            else:
+                generator = init_generator
             self.a_query = nn.Parameter(torch.empty(rank, base.in_features))
             self.b_query = nn.Parameter(torch.zeros(query_end - query_start, rank))
             self.a_value = nn.Parameter(torch.empty(rank, base.in_features))
@@ -122,11 +126,14 @@ def query_value_adapter(
         def forward(self, inputs: torch.Tensor) -> torch.Tensor:
             frozen = self.base(inputs)
             output = frozen.clone()
-            query_delta = inputs @ self.a_query.transpose(0, 1) @ self.b_query.transpose(0, 1)
-            value_delta = inputs @ self.a_value.transpose(0, 1) @ self.b_value.transpose(0, 1)
+            lora_inputs = inputs.to(dtype=self.a_query.dtype)
+            query_delta = lora_inputs @ self.a_query.transpose(0, 1) @ self.b_query.transpose(0, 1)
+            value_delta = lora_inputs @ self.a_value.transpose(0, 1) @ self.b_value.transpose(0, 1)
             if self.training and self.dropout > 0:
                 query_delta = nn.functional.dropout(query_delta, p=self.dropout)
                 value_delta = nn.functional.dropout(value_delta, p=self.dropout)
+            query_delta = query_delta.to(dtype=frozen.dtype)
+            value_delta = value_delta.to(dtype=frozen.dtype)
             query_start_row, query_end_row = self.query_rows
             value_start_row, value_end_row = self.value_rows
             output[..., query_start_row:query_end_row] = frozen[..., query_start_row:query_end_row] + query_delta * self.scale

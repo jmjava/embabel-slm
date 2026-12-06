@@ -66,6 +66,23 @@ class QueryValueFitTests(unittest.TestCase):
             frozen = nn.functional.linear(inputs, frozen_weight)
         self.assertTrue(torch.allclose(produced[:, 3:5], frozen[:, 3:5]))
 
+    def test_bfloat16_input_uses_float32_adapter(self):
+        from analysis.lora_fit import query_value_adapter
+
+        base = nn.Linear(4, 8, bias=False).to(dtype=torch.bfloat16)
+        adapter = query_value_adapter(
+            base,
+            rank=2,
+            alpha=4.0,
+            dropout=0.0,
+            query_rows=(0, 3),
+            value_rows=(5, 8),
+            training_seed=20260227,
+        )
+        self.assertEqual(adapter.a_query.dtype, torch.float32)
+        produced = adapter(torch.randn(2, 4, dtype=torch.bfloat16))
+        self.assertEqual(produced.dtype, torch.bfloat16)
+
 
 if __name__ == "__main__":
     unittest.main()
