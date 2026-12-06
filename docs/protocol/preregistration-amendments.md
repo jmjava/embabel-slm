@@ -29,3 +29,10 @@ This file records changes to `docs/protocol/preregistration.md`. Amendments are 
 - old_sha256: 6284e12659406b9cf271d6c5ae26db0e14c3a7800fd8f3370b2afa39848f7a8d
 - new_sha256: da6f9462bab94f97e0b328aef7dca733cec7bb55270f21c4d7f8129c3f88c632
 - reason: Two Phi-4 attempts at the Table 11 learning rate 0.0002 made the loss jump from about 1 to about 10 near update 45. The rate for these runs is 0.00002, one tenth of that column. Rank, alpha, warmup, and the 353-update budget are unchanged.
+
+## Amendment
+
+- date: 2026-12-06
+- old_sha256: da6f9462bab94f97e0b328aef7dca733cec7bb55270f21c4d7f8129c3f88c632
+- new_sha256: 757d20ab9880a44f0925f8ec92403f380868da140936768699bf8cb6fef89a60
+- reason: PyTorch 2.15.0+rocm10.2.0, Transformers 5.24.1, and PEFT 0.22.0 imported in the local training environment, so the installed flag is true and the recorded ROCm build is 10.2.0. No training run was started.

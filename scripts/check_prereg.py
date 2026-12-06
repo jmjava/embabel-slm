@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGE_PATH = ROOT / "docs" / "protocol" / "preregistration.md"
 AMEND_PATH = ROOT / "docs" / "protocol" / "preregistration-amendments.md"
 
-EXPECTED_SHA256 = "da6f9462bab94f97e0b328aef7dca733cec7bb55270f21c4d7f8129c3f88c632"
+EXPECTED_SHA256 = "757d20ab9880a44f0925f8ec92403f380868da140936768699bf8cb6fef89a60"
 
 LOCK_PATHS = (
     "docs/protocol/preregistration.md",
@@ -228,8 +228,8 @@ EXPECTED_PREREG = {'frozen_on': '2026-11-25',
                                           'kernel': '7.0.0-44-generic',
                                           'gpu': 'AMD Strix Halo',
                                           'libdrm_amdgpu': '2.4.131-1',
-                                          'rocm': None,
-                                          'torch_transformers_peft_installed': False}},
+                                          'rocm': '10.2.0',
+                                          'torch_transformers_peft_installed': True}},
  'decoding': {'greedy_temperature': 0,
               'sample_temperature': 0.8,
               'sample_count_k': 5,
