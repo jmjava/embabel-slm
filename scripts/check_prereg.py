@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGE_PATH = ROOT / "docs" / "protocol" / "preregistration.md"
 AMEND_PATH = ROOT / "docs" / "protocol" / "preregistration-amendments.md"
 
-EXPECTED_SHA256 = "6284e12659406b9cf271d6c5ae26db0e14c3a7800fd8f3370b2afa39848f7a8d"
+EXPECTED_SHA256 = "da6f9462bab94f97e0b328aef7dca733cec7bb55270f21c4d7f8129c3f88c632"
 
 LOCK_PATHS = (
     "docs/protocol/preregistration.md",
@@ -200,7 +200,8 @@ EXPECTED_PREREG = {'frozen_on': '2026-11-25',
                    'weight_decay': 0.01,
                    'optimizer': 'AdamW',
                    'learning_rate_schedule': 'linear',
-                   'learning_rate': 0.0002,
+                   'learning_rate': 0.00002,
+                   'learning_rate_adjustment': 'table11_lists_0.0002_which_made_the_phi4_loss_jump_near_update_45_so_the_rate_is_0.00002',
                    'warmup_optimizer_updates': 35,
                    'warmup_adjustment': 'table11_lists_500_warmup_steps_which_exceeds_353_updates_so_warmup_is_35_updates',
                    'source': 'Hu et al. 2022 arXiv:2106.09685 Appendix D Table '
